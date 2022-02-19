@@ -26,7 +26,16 @@ The following describes each of the configuration settings in detail of what the
 
 ## features
 **Type:** `Array<Features>` <br>
-**Description:** Sets which feature lambdas are enabled. Setting is set by using the FeaturesEnum and putting values within the list.
+**Description:** Sets which feature lambdas are enabled. Setting is set by using the FeaturesEnum and putting values within the list. 
+
+Each Feature lambda provides a specific functionality which is run and analysed against every new file added to the archive buckets. By including the matching enum value within the `features` array, the feature will be run on every new file. Each feature lambda is as follows:
+
+| Name | Features Enum Value | Description |
+| ---- | ------------------- | ----------- |
+| Hash Tag Lambda | `Features.HASH_TAG` | Tags each file with an MD5, SHA1, SHA256 and SHA512 hash of the file |
+| Photo Meta Tag Lambda | `Features.PHOTO_META_TAG` | Tags each photo with Camera & Lense information, Photo Information (ISO, Aperture, Shutter Speed, etc) and the Image Date based on EXIF data within the photo. Only valid for JPEG, JPG, PNG and DNG files. |
+| Photo Rekog Tag Lambda | `Features.PHOTO_REKOG_TAG` | Uses AWS Rekognition to add up to 10 labels describing the contents of the photo. Only valid for JPEG, JPG and PNG files. |
+
 <br>**Example:**<br>
 ```javascript
 features: [
