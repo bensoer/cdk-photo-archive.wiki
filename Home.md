@@ -1,9 +1,10 @@
 Welcome to the cdk-photo-archive wiki!
 
-# Architecture
-![cdk-photo-archive-architecture-diagram](https://user-images.githubusercontent.com/8905442/154783575-912256fb-f98e-4d6d-b321-ee4ebccbea40.png)
 
-# Tiered Storage
+
+# Features Details
+
+## Tiered Storage
 cdk-photo-archive's bucket is configured with tiered storage to reduce costs for your archived files. It is done in a scheduled manner though so that more recently uploaded files can still be accessed with minimal detriment. The tiering is configured in a way to slowly reduce storage cost, but at the expense of more expensive and difficult retrieval. This allows photographers to still retrieve files if shortly after uploading find they still need the photos.
 
 cdk-photo-archive takes advantage of 3 AWS S3 Storage tiers: Standard, Infrequent Access (Standard-IA), and Glacier (Flexible Retrieval). You can find more details of this from AWS here: https://aws.amazon.com/s3/storage-classes/
@@ -31,3 +32,6 @@ useExistingBuckets: [
 **Note:** If you have already deploy the cdk-photo-archive and it has created the buckets for you. You will need to first fully destroy the stack with `cdk destroy --all` before configuring BYOB and redeploying.
 
 **Tip:** cdk-photo-archive will create the archive bucket for you if you do not supply one. In the event you need to entirely delete the cdk-photo-archive stack. The archive bucket will not be deleted. When restoring the stack though, the CDK will error that the bucket it wishes to create already exists. You can work around this issue by then copying the ARN of the bucket created previously from the CDK and treating it like BYOB.
+
+# Architecture
+![cdk-photo-archive-architecture-diagram](https://user-images.githubusercontent.com/8905442/154783575-912256fb-f98e-4d6d-b321-ee4ebccbea40.png)
