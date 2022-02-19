@@ -1,4 +1,4 @@
-# Configuration Summary
+# Summary
 cdk-photo-archive has a number of settings that can be configured within it for deployments. Much of these options allow you to tweak the project to easily integrate with any existing AWS infrastructure you may be using already for your photo archiving.
 
 Located in `conf/configuration.ts` is a method `getConfiguration()` which returns an `IConfiguration` object containing all of the configuration settings available for the cdk-photo-archive. Some options are _required_ and others are _optional_. Optional parameters have default values if they are not supplied. Below is a breakdown of all the configuration options available
@@ -21,7 +21,7 @@ Located in `conf/configuration.ts` is a method `getConfiguration()` which return
 | enableInventoryOfArchiveBuckets | `boolean` | NO | true |
 | applyTransitionsToMainBuckets | `boolean` | NO | true |
 
-# Configuration Breakdown
+# Breakdown
 The following describes each of the configuration settings in detail of what they each do and examples of their usage
 
 ## features
@@ -38,6 +38,10 @@ features: [
 ## deploymentRegion
 **Type:** `Region` enum <br>
 **Description:** Set which region to deploy the cdk-photo-archive to. Must be one of the values provided within the `Region` enum
+<br>**Example:**<br>
+```javascript
+deploymentRegion: Region.USEAST1
+```
 
 ## useExistingBuckets
 **Type:** `Array<string>` <br>
