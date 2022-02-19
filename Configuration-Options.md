@@ -113,3 +113,11 @@ IF the default stack name is used and this value is TRUE, then the region will b
 **Description:** Enable transition settings to the S3 Archive Buckets. Set this value to false if you would like to apply your own transitions to your buckets. This may be useful if you are importing existing buckets and do not want their transition settings to be overriden or modified by the cdk-photo-archive. Leave undefined for defaul value. Default value is TRUE
 
 IF set the false, `switchToInfrequentAccessTierAfterDays` and `switchToGlacierAccessTierAfterDays` will have no point. They can still be set, but ther value will not be applied to any buckets as transitions will not be applied
+
+# Post Deployment Configuration Options
+cdk-photo-archive also deploys a number of settings to SSM Parameter Settings on AWS. These can be found under `/pa` section. Changes to these settings can be made to effect the system in real-time if need be, without having to re-deploy from the CDK. *WARNING* If possible, it is better to redeploy changes from the CDK. The settings available within SSM Parameter Store are as follows:
+
+| Path | Description |
+| ---- | ----------- |
+| `/pa/features` | Contains a StringList of all available features that were deployed with cdk-photo-archive |
+| `/pa/features/<featurename>/enabled` | Setting value of TRUE or FALSE as to whether the given feature is enabled. When deploying this value is automatically set to TRUE. By changing it to FALSE, the given feature is disabled from future executions.
